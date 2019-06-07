@@ -6,15 +6,15 @@
 
 // Solution: Use additional locators - data hooks. HTML data attributes(a-test) that are set to the relevant and significant parts of the page that are used in the test.
 
-✨ **a-test** is a unique attribute to find elements in e2e tests. 
+✨ **z-test** is a unique attribute to find elements in e2e tests. 
 
 ```javascript
 // Usage in page-object: 
-// element(by.aTest('attributeValue')); 
-// element.all(by.aTestAll('attributeValue'));
+// element(by.zTest('attributeValue')); 
+// element.all(by.zTestAll('attributeValue'));
 
-const SINGLE_LOCATOR = 'aTest';
-const MULTI_LOCATOR = 'aTestAll';
+const SINGLE_LOCATOR = 'zTest';
+const MULTI_LOCATOR = 'zTestAll';
 
 addATestAttrLocator();
 
@@ -22,12 +22,12 @@ addATestAttrLocator();
 function addATestAttrLocator() {
   by.addLocator(SINGLE_LOCATOR, function(attributeValue, optParentElement) {
     let using = optParentElement || document;
-    return using.querySelector("[a-test='" + attributeValue + "']");
+    return using.querySelector("[z-test='" + attributeValue + "']");
   });
 
   by.addLocator(MULTI_LOCATOR, function(attributeValue, optParentElement) {
     let using = optParentElement || document;
-    return using.querySelectorAll("[a-test='" + attributeValue + "']");
+    return using.querySelectorAll("[z-test='" + attributeValue + "']");
   });
 }
 ```
@@ -35,23 +35,23 @@ function addATestAttrLocator() {
 ### Пример:
 
 ```javascript
-this.clientId = (clientApp) => clientApp.element(by.aTest('client-id'))
-this.editAppButton = (clientApp) => clientApp.element(by.aTest('open-edit-modal'))
+this.clientId = (clientApp) => clientApp.element(by.zTest('client-id'))
+this.editAppButton = (clientApp) => clientApp.element(by.zTest('open-edit-modal'))
 ```
 ```html
-<input a-test="client-id">
-<buttton a-test="open-edit-modal">
+<input z-test="client-id">
+<buttton z-test="open-edit-modal">
 ```
 
-Если много елементов одинаковых - тогда **aTestAll**
+Если много елементов одинаковых - тогда **zTestAll**
 
 ```javascript
-this.redirectUriInputs = element.all(by.aTestAll('redirect-uri'))
+this.redirectUriInputs = element.all(by.zTestAll('redirect-uri'))
 
 getRedirectUris() { 
   return this.redirectUriInputs.map(uri => uri.getAttribute('value'))
 }
 ```
 ```html
-<input *ngFor="uri in redirectUries" a-test="'redirect-uri">
+<input *ngFor="uri in redirectUries" z-test="'redirect-uri">
 ```
