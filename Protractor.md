@@ -36,7 +36,7 @@ function addATestAttrLocator() {
 
 ```javascript
 this.clientId = (clientApp) => clientApp.element(by.aTest('client-id'))
-this.editAppButton = (clientApp) => clientApp.element(by.aTest('open-edit-modal'));
+this.editAppButton = (clientApp) => clientApp.element(by.aTest('open-edit-modal'))
 ```
 ```html
 <input a-test="client-id">
