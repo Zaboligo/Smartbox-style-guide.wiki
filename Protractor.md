@@ -43,9 +43,10 @@ this.editAppButton = (clientApp) => clientApp.element(by.zTest('open-edit-modal'
 <buttton z-test="open-edit-modal">
 ```
 
-Если много елементов одинаковых - тогда **zTestAll**
+
 
 ```javascript
+//Если много елементов одинаковых - тогда zTestAll
 this.redirectUriInputs = element.all(by.zTestAll('redirect-uri'))
 
 getRedirectUris() { 
