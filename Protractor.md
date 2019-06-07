@@ -8,19 +8,17 @@
 
 ✨ **a-test** is a unique attribute to find elements in e2e tests. 
 
-Usage in page-object: 
-
 ```javascript
-element(by.aTest('attributeValue'));
-element.all(by.aTestAll('attributeValue'));
-```
+// Usage in page-object: 
+// element(by.aTest('attributeValue')); 
+// element.all(by.aTestAll('attributeValue'));
 
-```javascript
 const SINGLE_LOCATOR = 'aTest';
 const MULTI_LOCATOR = 'aTestAll';
 
 addATestAttrLocator();
 
+// define new locator
 function addATestAttrLocator() {
   by.addLocator(SINGLE_LOCATOR, function(attributeValue, optParentElement) {
     let using = optParentElement || document;
@@ -34,7 +32,7 @@ function addATestAttrLocator() {
 }
 ```
 
-### Пример 
+### Пример:
 
 ```javascript
 this.clientId = (clientApp) => clientApp.element(by.aTest('client-id'))
@@ -45,7 +43,7 @@ this.editAppButton = (clientApp) => clientApp.element(by.aTest('open-edit-modal'
 <buttton a-test="open-edit-modal">
 ```
 
-Если много елементов одинаковых - тогда aTestAll
+Если много елементов одинаковых - тогда **aTestAll**
 
 ```javascript
 this.redirectUriInputs = element.all(by.aTestAll('redirect-uri'))
